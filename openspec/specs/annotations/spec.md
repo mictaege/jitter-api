@@ -84,3 +84,22 @@ removed from the bytecode.
 #### Scenario: Gate compiles in Java and Kotlin
 - **WHEN** the gate is used with a Java lambda and with a Kotlin lambda
 - **THEN** both compile against jitter-api unchanged
+
+### Requirement: `Gate.getOnlyIf` supplies a value present only in listed flavours
+
+jitter-api SHALL provide a static value-returning gate `Gate.getOnlyIf(List<String> flavours,
+Supplier<T> block, Supplier<T> orElse)` usable in any expression position (Java and Kotlin).
+In the 150% model it SHALL return `block.get()` and never invoke `orElse`; when a flavour is
+stripped, exactly one branch survives — `block` when the flavour is listed, otherwise `orElse` —
+and the discarded branch is removed from the bytecode entirely.
+
+#### Scenario: Value gate returns the block's value in the 150% model
+- **WHEN** code calls `Gate.getOnlyIf(List.of("ESA"), () -> "EU", () -> "NONE-EU")`
+- **THEN** in the unstripped build the block runs exactly once, its value is returned, and the
+  orElse supplier is never invoked
+
+#### Scenario: Value gate compiles in Java and Kotlin
+- **WHEN** the gate is used with a Java lambda / constructor method reference and with a
+  Kotlin lambda (`Gate.getOnlyIf(listOf("ESA"), Supplier { "EU" }) { "NONE-EU" }`)
+- **THEN** both compile against jitter-api unchanged, and the common result type is inferred
+  from both branches
