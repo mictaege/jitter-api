@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.6
+
+- Fix cross-family dependency versions: reference shared version via project.version instead of hardcoded literals (2026.5 POMs pointed at 2026.4)
+
+# Changelog
+
 ## 2026.5
 
 - Add `Gate.onlyIf` block-level flavour gate
