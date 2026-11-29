@@ -2,6 +2,7 @@ import org.jreleaser.model.Active
 import org.jreleaser.model.Signing
 
 plugins {
+    id("org.jetbrains.kotlin.jvm") version "2.4.21"
     `java-library`
     `maven-publish`
     signing
@@ -9,7 +10,7 @@ plugins {
 }
 
 group = "io.github.mictaege"
-version = "2026.4"
+version = "2026.5"
 
 tasks.wrapper {
     gradleVersion = "9.8.2"
@@ -18,6 +19,20 @@ tasks.wrapper {
 
 repositories {
     mavenCentral()
+}
+
+dependencies {
+    api("org.jetbrains.kotlin:kotlin-stdlib")
+
+    testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
+    testImplementation("org.junit.jupiter:junit-jupiter-engine:6.1.3")
+    testImplementation("org.junit.platform:junit-platform-launcher:6.1.3")
+}
+
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
 }
 
 tasks.test {
