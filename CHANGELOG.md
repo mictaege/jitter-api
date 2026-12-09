@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026.8
+
+- No changes since 2026.7 (version bump for family release)
+
+## 2026.7
+
+- No changes since 2026.6 (version bump for family release)
+
 ## 2026.6
 
 - Fix cross-family dependency versions: reference shared version via project.version instead of hardcoded literals (2026.5 POMs pointed at 2026.4)
